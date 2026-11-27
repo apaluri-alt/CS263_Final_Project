@@ -1,0 +1,3 @@
+benchmark.sqlite3
+benchmark.sqlite3-*
+.venv/
