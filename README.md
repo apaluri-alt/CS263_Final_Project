@@ -8,7 +8,8 @@ README will be updated as development coninues
 
 
 To implement:
+- Add project outline read me
 - baseline mode and scale changes for data_preprocessing
-- readme for matrix multiplication
+- readme for matrix multiplication, DB
 - requirements.txt - todo
 - machine specs that testing was done on -todo
