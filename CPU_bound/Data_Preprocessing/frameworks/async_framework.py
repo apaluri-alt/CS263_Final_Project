@@ -26,7 +26,7 @@ async def preprocess_boston(dataset=DATASETS / "Boston-house-price-data.csv", *,
         reader = csv.DictReader(source)
         rows = list(reader)
 
-    numeric_columns = ["CRIM"]
+    numeric_columns = list(rows[0])
 
     means = {}
     scales = {}
@@ -36,12 +36,19 @@ async def preprocess_boston(dataset=DATASETS / "Boston-house-price-data.csv", *,
         variance = sum((value - means[column]) ** 2 for value in values) / len(values)
         scales[column] = math.sqrt(variance) or 1.0
 
+    if not measure_memory:
+        standardization_start = time.perf_counter()
     processed = []
     for row in rows:
         processed.append([
             (float(row[column]) - means[column]) / scales[column]
             for column in numeric_columns
         ])
+
+    if not measure_memory:
+        standardization_seconds = time.perf_counter() - standardization_start
+    else:
+        standardization_seconds = None
 
     if measure_memory:
         peak_memory_bytes = memory.stop()
@@ -50,7 +57,7 @@ async def preprocess_boston(dataset=DATASETS / "Boston-house-price-data.csv", *,
         elapsed_seconds = time.perf_counter() - start
         peak_memory_bytes = None
 
-    return processed, elapsed_seconds, peak_memory_bytes
+    return processed, elapsed_seconds, peak_memory_bytes, standardization_seconds
 
 async def preprocess_quake(dataset=DATASETS / "dataset_2195_quake.csv", *, measure_memory=False):
     """Standardize numeric columns in the earthquake dataset."""
@@ -64,7 +71,7 @@ async def preprocess_quake(dataset=DATASETS / "dataset_2195_quake.csv", *, measu
         reader = csv.DictReader(source)
         rows = list(reader)
 
-    numeric_columns = ["focal_depth"]
+    numeric_columns = list(rows[0])
 
     means = {}
     scales = {}
@@ -74,12 +81,19 @@ async def preprocess_quake(dataset=DATASETS / "dataset_2195_quake.csv", *, measu
         variance = sum((value - means[column]) ** 2 for value in values) / len(values)
         scales[column] = math.sqrt(variance) or 1.0
 
+    if not measure_memory:
+        standardization_start = time.perf_counter()
     processed = []
     for row in rows:
         processed.append([
             (float(row[column]) - means[column]) / scales[column]
             for column in numeric_columns
         ])
+
+    if not measure_memory:
+        standardization_seconds = time.perf_counter() - standardization_start
+    else:
+        standardization_seconds = None
 
     if measure_memory:
         peak_memory_bytes = memory.stop()
@@ -88,7 +102,7 @@ async def preprocess_quake(dataset=DATASETS / "dataset_2195_quake.csv", *, measu
         elapsed_seconds = time.perf_counter() - start
         peak_memory_bytes = None
 
-    return processed, elapsed_seconds, peak_memory_bytes
+    return processed, elapsed_seconds, peak_memory_bytes, standardization_seconds
 
 async def preprocess_diamonds(dataset=DATASETS / "diamonds.csv", *, measure_memory=False):
     """Standardize numeric columns in the diamonds dataset."""
@@ -102,7 +116,7 @@ async def preprocess_diamonds(dataset=DATASETS / "diamonds.csv", *, measure_memo
         reader = csv.DictReader(source)
         rows = list(reader)
 
-    numeric_columns = ["carat"]
+    numeric_columns = ["carat", "depth", "table", "x", "y", "z", "price"]
 
     means = {}
     scales = {}
@@ -112,12 +126,19 @@ async def preprocess_diamonds(dataset=DATASETS / "diamonds.csv", *, measure_memo
         variance = sum((value - means[column]) ** 2 for value in values) / len(values)
         scales[column] = math.sqrt(variance) or 1.0
 
+    if not measure_memory:
+        standardization_start = time.perf_counter()
     processed = []
     for row in rows:
         processed.append([
             (float(row[column]) - means[column]) / scales[column]
             for column in numeric_columns
         ])
+
+    if not measure_memory:
+        standardization_seconds = time.perf_counter() - standardization_start
+    else:
+        standardization_seconds = None
 
     if measure_memory:
         peak_memory_bytes = memory.stop()
@@ -126,4 +147,49 @@ async def preprocess_diamonds(dataset=DATASETS / "diamonds.csv", *, measure_memo
         elapsed_seconds = time.perf_counter() - start
         peak_memory_bytes = None
 
-    return processed, elapsed_seconds, peak_memory_bytes
+    return processed, elapsed_seconds, peak_memory_bytes, standardization_seconds
+
+async def preprocess_taxi(dataset=DATASETS / "train.csv", *, measure_memory=False):
+    """Standardize numeric columns in the taxi trip dataset."""
+    if measure_memory:
+        memory = MemorySampler(interval=0.001)
+        memory.start()
+    else:
+        start = time.perf_counter()
+
+    with open(dataset, newline="", encoding="utf-8-sig") as source:
+        reader = csv.DictReader(source)
+        rows = list(reader)
+
+    numeric_columns = ["vendor_id", "passenger_count", "pickup_longitude", "pickup_latitude", "dropoff_longitude", "dropoff_latitude", "trip_duration"]
+
+    means = {}
+    scales = {}
+    for column in numeric_columns:
+        values = [float(row[column]) for row in rows]
+        means[column] = sum(values) / len(values)
+        variance = sum((value - means[column]) ** 2 for value in values) / len(values)
+        scales[column] = math.sqrt(variance) or 1.0
+
+    if not measure_memory:
+        standardization_start = time.perf_counter()
+    processed = []
+    for row in rows:
+        processed.append([
+            (float(row[column]) - means[column]) / scales[column]
+            for column in numeric_columns
+        ])
+
+    if not measure_memory:
+        standardization_seconds = time.perf_counter() - standardization_start
+    else:
+        standardization_seconds = None
+
+    if measure_memory:
+        peak_memory_bytes = memory.stop()
+        elapsed_seconds = None
+    else:
+        elapsed_seconds = time.perf_counter() - start
+        peak_memory_bytes = None
+
+    return processed, elapsed_seconds, peak_memory_bytes, standardization_seconds

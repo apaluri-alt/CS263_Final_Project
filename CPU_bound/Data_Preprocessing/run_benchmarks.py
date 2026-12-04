@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 FRAMEWORKS = Path(__file__).resolve().parent / "frameworks"
-DATASETS = ["boston", "quake", "diamonds"]
+DATASETS = ["boston", "quake", "diamonds", "taxi"]
 CONCURRENCY_LEVELS = [1, 2, 4]
 RESULTS = Path(__file__).resolve().parent / "results" / "preprocessing_benchmarks.csv"
 
@@ -21,14 +21,19 @@ def run_benchmark(filename, dataset, concurrency, measure_memory, connection):
     preprocess = getattr(module, "preprocess_" + dataset)
 
     if filename == "async_framework.py":
-        _, seconds, memory_bytes = asyncio.run(preprocess(measure_memory=measure_memory))
+        _, seconds, memory_bytes, standardization_seconds = asyncio.run(preprocess(measure_memory=measure_memory))
+    elif filename == "baseline_framework.py":
+        _, seconds, memory_bytes, standardization_seconds = preprocess(measure_memory=measure_memory)
     else:
-        _, seconds, memory_bytes = preprocess(
+        _, seconds, memory_bytes, standardization_seconds = preprocess(
             concurrency=concurrency,
             measure_memory=measure_memory,
         )
 
-    connection.send(memory_bytes if measure_memory else seconds)
+    if measure_memory:
+        connection.send(memory_bytes)
+    else:
+        connection.send((seconds, standardization_seconds))
     connection.close()
 
 
@@ -59,18 +64,19 @@ def main():
     fieldnames = ["framework", "concurrency"] + [
         f"{dataset}_{metric}"
         for dataset in DATASETS
-        for metric in ("seconds", "peak_memory_mib")
+        for metric in ("seconds", "standardization_seconds", "peak_memory_mib")
     ]
     results = []
 
-    for filename in ["async_framework.py", "thread_framework.py", "multiprocessing_framework.py"]:
-        levels = [None] if filename == "async_framework.py" else CONCURRENCY_LEVELS
+    for filename in ["baseline_framework.py", "async_framework.py", "thread_framework.py", "multiprocessing_framework.py"]:
+        levels = [None] if filename in ("baseline_framework.py", "async_framework.py") else CONCURRENCY_LEVELS
         for concurrency in levels:
             row = {"framework": filename, "concurrency": concurrency or ""}
             for dataset in DATASETS:
-                seconds = measure(filename, dataset, concurrency, measure_memory=False)
+                seconds, standardization_seconds = measure(filename, dataset, concurrency, measure_memory=False)
                 memory = measure(filename, dataset, concurrency, measure_memory=True) / 1024 ** 2
                 row[f"{dataset}_seconds"] = seconds
+                row[f"{dataset}_standardization_seconds"] = standardization_seconds
                 row[f"{dataset}_peak_memory_mib"] = memory
 
             results.append(row)

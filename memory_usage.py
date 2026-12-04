@@ -1,4 +1,4 @@
-"""Developed code using ChatGPT."""
+# Made with ChatGPT.
 """Sample peak RSS for a process and its children using psutil.
 
 RSS includes interpreter and native-library memory. Shared pages can be counted
@@ -12,7 +12,7 @@ import psutil
 
 
 class MemorySampler:
-    def __init__(self, interval=0.01):
+    def __init__(self, interval):
         self.process = psutil.Process()
         self.interval = interval
         self.peak_bytes = 0

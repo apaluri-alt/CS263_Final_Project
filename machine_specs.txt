@@ -1,0 +1,7 @@
+- Model: MacBook Pro (Mac15,3)
+- CPU: Apple M3, 8 cores (4 performance, 4 efficiency)
+- GPU: Apple M3, 10 cores
+- Memory: 16 GB
+- Architecture: arm64
+- OS: macOS 27.3 (build 26C5047e)
+- Python: 3.13.7
