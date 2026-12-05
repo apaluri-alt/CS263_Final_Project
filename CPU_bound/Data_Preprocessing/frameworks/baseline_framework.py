@@ -148,7 +148,7 @@ def preprocess_diamonds(dataset=DATASETS / "diamonds.csv", *, measure_memory=Fal
 
     return processed, elapsed_seconds, peak_memory_bytes, standardization_seconds
 
-def preprocess_taxi(dataset=DATASETS / "train.csv", *, measure_memory=False):
+def preprocess_taxi(dataset=DATASETS / "taxi.csv", *, measure_memory=False):
     """Standardize numeric columns in the taxi trip dataset."""
     if measure_memory:
         memory = MemorySampler(interval=0.001)

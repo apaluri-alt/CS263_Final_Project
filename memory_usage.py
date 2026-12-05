@@ -1,10 +1,4 @@
 # Made with ChatGPT.
-"""Sample peak RSS for a process and its children using psutil.
-
-RSS includes interpreter and native-library memory. Shared pages can be counted
-in multiple processes, and peaks shorter than the sampling interval may be missed.
-Run benchmarks one at a time, preferably in a fresh process for each measurement.
-"""
 
 from threading import Event, Thread
 

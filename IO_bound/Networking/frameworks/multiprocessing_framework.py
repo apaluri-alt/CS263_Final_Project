@@ -50,7 +50,7 @@ def receive_packets(num_requests=100, concurrency=1, measure_memory=False, _work
         parts = [future.result() for future in futures]
     result = [packet for part in parts for packet in part]
     seconds_until_sort = time.perf_counter() - start if not measure_memory else None
-    numbers = [random.random() for _ in range(1000)]
+    numbers = [random.random() for _ in range(10_000)]
     sorted_numbers = sorted(numbers)
 
     if measure_memory:

@@ -1,6 +1,7 @@
 aiohttp
 aiosqlite
 Flask
+matplotlib
 numpy
 psutil
 Werkzeug

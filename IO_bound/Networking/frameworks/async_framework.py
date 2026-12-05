@@ -55,7 +55,7 @@ async def receive_packets(num_requests=100, measure_memory=False):
     receive_task = asyncio.create_task(receive_section())
     await requests_sent.wait()
     seconds_until_sort = time.perf_counter() - start if not measure_memory else None
-    numbers = [random.random() for _ in range(1000)]
+    numbers = [random.random() for _ in range(10_000)]
     sorted_numbers = sorted(numbers)
     result = await receive_task
 
