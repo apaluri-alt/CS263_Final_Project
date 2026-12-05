@@ -1,7 +1,3 @@
-"""Plot raw measurements for the four benchmark workloads.
-
-Run from the project root with: python3 plot_benchmarks.py
-"""
 #Made with ChatGPT.
 import csv
 from pathlib import Path
