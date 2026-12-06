@@ -167,6 +167,11 @@ def plot_groups(title, source_path, output_path, groups, measurements):
 
 
 def main(workload=None):
+    if workload is None and not any(source.is_file() for source in (
+        SOURCE, NETWORK_SOURCE, PREPROCESS_SOURCE, DB_SOURCE
+    )):
+        raise SystemExit("No benchmark results found. Run a benchmark first.")
+
     if workload in (None, "matrix"):
         if SOURCE.is_file():
             plot_matrix()
