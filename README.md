@@ -23,6 +23,5 @@ Set up instructions:
   - cd into respective workload folder
   - Run `python3 run_benchmarks.py` to get the results CSV for that workload.
 - Create graphs
-  - From the project root, run `python3 plot_benchmarks.py` to plot every workload with a results CSV.
-  - To plot just one workload, run `python3 plot_benchmarks.py matrix`, replacing `matrix` with `preprocess`, `network`, or `db` for the respective workload.
   - To plot every workload, make sure that all the results CSV files are available and run `python3 plot_benchmarks.py` with no arguments.
+  - To plot just one workload, run `python3 plot_benchmarks.py matrix`, replacing `matrix` with `preprocess`, `network`, or `db` for the respective workload.
