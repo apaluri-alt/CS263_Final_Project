@@ -19,9 +19,9 @@ Set up instructions:
   - `source .venv/bin/activate`
   - `python3 -m pip install -r requirements.txt`
 - Run benchmarks
-  - cd into CPU_bound or IO_bound
+  - From the project root, cd into CPU_bound or IO_bound
   - cd into respective workload folder
-  - `python3 run_benchmarks.py`
+  - Run `python3 run_benchmarks.py` to get the results csv for that workload.
 - Create graphs
   - From the project root, run `python3 plot_benchmarks.py` to plot every workload with a results CSV.
   - To plot just one workload, run `python3 plot_benchmarks.py matrix`, replacing `matrix` with `preprocess`, `network`, or `db` as needed.
