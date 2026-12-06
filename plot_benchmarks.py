@@ -1,4 +1,5 @@
 #Made with ChatGPT.
+import argparse
 import csv
 from pathlib import Path
 
@@ -165,24 +166,48 @@ def plot_groups(title, source_path, output_path, groups, measurements):
     print(output_path)
 
 
-def main():
-    plot_matrix()
-    plot_network()
-    plot_groups(
-        "Data preprocessing", PREPROCESS_SOURCE, PREPROCESS_OUTPUT,
-        (("Boston", "boston"), ("Quake", "quake"),
-         ("Diamonds", "diamonds"), ("Taxi", "taxi")),
-        lambda row, key: (float(row[f"{key}_seconds"]),
-                          float(row[f"{key}_peak_memory_mib"])),
-    )
-    plot_groups(
-        "Database queries", DB_SOURCE, DB_OUTPUT,
-        (("1,000 rows", "1000"), ("5,000 rows", "5000"),
-         ("10,000 rows", "10000")),
-        lambda row, key: (float(row["seconds"]), float(row["peak_memory_mib"]))
-        if row["row_count"] == key else None,
-    )
+def main(workload=None):
+    if workload in (None, "matrix"):
+        if SOURCE.is_file():
+            plot_matrix()
+        else:
+            print(f"Skipping matrix multiplication: no results at {SOURCE}")
+
+    if workload in (None, "network"):
+        if NETWORK_SOURCE.is_file():
+            plot_network()
+        else:
+            print(f"Skipping networking requests: no results at {NETWORK_SOURCE}")
+
+    if workload in (None, "preprocess"):
+        if PREPROCESS_SOURCE.is_file():
+            plot_groups(
+                "Data preprocessing", PREPROCESS_SOURCE, PREPROCESS_OUTPUT,
+                (("Boston", "boston"), ("Quake", "quake"),
+                 ("Diamonds", "diamonds"), ("Taxi", "taxi")),
+                lambda row, key: (float(row[f"{key}_seconds"]),
+                                  float(row[f"{key}_peak_memory_mib"])),
+            )
+        else:
+            print(f"Skipping data preprocessing: no results at {PREPROCESS_SOURCE}")
+
+    if workload in (None, "db"):
+        if DB_SOURCE.is_file():
+            plot_groups(
+                "Database queries", DB_SOURCE, DB_OUTPUT,
+                (("1,000 rows", "1000"), ("5,000 rows", "5000"),
+                 ("10,000 rows", "10000")),
+                lambda row, key: (float(row["seconds"]), float(row["peak_memory_mib"]))
+                if row["row_count"] == key else None,
+            )
+        else:
+            print(f"Skipping database queries: no results at {DB_SOURCE}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Plot available benchmark results.")
+    parser.add_argument(
+        "workload", nargs="?", choices=("preprocess", "matrix", "network", "db"),
+        help="plot one workload (default: all available workloads)",
+    )
+    main(parser.parse_args().workload)

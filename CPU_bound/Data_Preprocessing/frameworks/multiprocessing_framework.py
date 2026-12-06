@@ -38,7 +38,7 @@ def preprocess_boston(dataset=DATASETS / "Boston-house-price-data.csv", concurre
 
     if not measure_memory:
         standardization_start = time.perf_counter()
-    cells = [[(float(row[column]) - means[column], scales[column]) for column in numeric_columns] for row in rows]
+    cells = [[(row[column], means[column], scales[column]) for column in numeric_columns] for row in rows]
     workers = min(concurrency, len(cells))
     chunk_size = math.ceil(len(cells) / workers) if cells else 1
     chunks = [cells[index:index + chunk_size] for index in range(0, len(cells), chunk_size)]
@@ -86,7 +86,7 @@ def preprocess_quake(dataset=DATASETS / "dataset_2195_quake.csv", concurrency=1,
 
     if not measure_memory:
         standardization_start = time.perf_counter()
-    cells = [[(float(row[column]) - means[column], scales[column]) for column in numeric_columns] for row in rows]
+    cells = [[(row[column], means[column], scales[column]) for column in numeric_columns] for row in rows]
     workers = min(concurrency, len(cells))
     chunk_size = math.ceil(len(cells) / workers) if cells else 1
     chunks = [cells[index:index + chunk_size] for index in range(0, len(cells), chunk_size)]
@@ -134,7 +134,7 @@ def preprocess_diamonds(dataset=DATASETS / "diamonds.csv", concurrency=1, *, mea
 
     if not measure_memory:
         standardization_start = time.perf_counter()
-    cells = [[(float(row[column]) - means[column], scales[column]) for column in numeric_columns] for row in rows]
+    cells = [[(row[column], means[column], scales[column]) for column in numeric_columns] for row in rows]
     workers = min(concurrency, len(cells))
     chunk_size = math.ceil(len(cells) / workers) if cells else 1
     chunks = [cells[index:index + chunk_size] for index in range(0, len(cells), chunk_size)]
@@ -182,7 +182,7 @@ def preprocess_taxi(dataset=DATASETS / "taxi.csv", concurrency=1, *, measure_mem
 
     if not measure_memory:
         standardization_start = time.perf_counter()
-    cells = [[(float(row[column]) - means[column], scales[column]) for column in numeric_columns] for row in rows]
+    cells = [[(row[column], means[column], scales[column]) for column in numeric_columns] for row in rows]
     workers = min(concurrency, len(cells))
     chunk_size = math.ceil(len(cells) / workers) if cells else 1
     chunks = [cells[index:index + chunk_size] for index in range(0, len(cells), chunk_size)]
@@ -209,6 +209,6 @@ def preprocess_taxi(dataset=DATASETS / "taxi.csv", concurrency=1, *, measure_mem
 
 def standardize_section(cells):
     return [
-        [difference / scale for difference, scale in row]
+        [(float(value) - mean) / scale for value, mean, scale in row]
         for row in cells
     ]
