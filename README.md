@@ -8,20 +8,20 @@ Development process used OpenAI GPT.
 
 Set up instructions:
 - Download the source code
-  - git clone https://github.com/apaluri-alt/CS263_Final_Project.git
-  - cd CS263_Final_Project
+  - `git clone https://github.com/apaluri-alt/CS263_Final_Project.git`
+  - `cd CS263_Final_Project`
 - Download large dataset: https://www.kaggle.com/competitions/nyc-taxi-trip-duration/data (you might need to click on "Late Submission" before being allowed to download it)
   - Open the train.zip to get train.csv
   - Change the name of the file to taxi.csv
   - Move taxi.csv into CS263_Final_Project/CPU_bound/Data_Preprocessing/Datasets 
 - Set up virtual environment
-  - python3 -m venv .venv
-  - source .venv/bin/activate
-  - python3 -m pip install -r requirements.txt
+  - `python3 -m venv .venv`
+  - `source .venv/bin/activate`
+  - `python3 -m pip install -r requirements.txt`
 - Run benchmarks
   - cd into CPU_bound or IO_bound
   - cd into respective workload folder
-  - python3 run_benchmarks.py 
+  - `python3 run_benchmarks.py`
 - Create graphs
   - From the project root, run `python3 plot_benchmarks.py` to plot every workload with a results CSV.
   - To plot just one workload, run `python3 plot_benchmarks.py matrix`, replacing `matrix` with `preprocess`, `network`, or `db` as needed.
