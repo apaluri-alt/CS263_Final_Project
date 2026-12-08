@@ -1,7 +1,4 @@
-# Made with ChatGPT.
-"""Async reception of delayed request/response records over HTTP.
-"""
-
+#Made by Chatgpt
 import asyncio
 import random
 import time
@@ -11,13 +8,11 @@ import aiohttp
 import sys
 from pathlib import Path
 
-# Share the project-wide sampler across workloads.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from memory_usage import MemorySampler
 
 
 async def receive_packets(num_requests=100, measure_memory=False):
-    """Receive records and return (result, seconds, peak_memory_bytes, seconds_until_sort)."""
     requests_sent = asyncio.Event()
     sent_count = 0
 
@@ -51,7 +46,6 @@ async def receive_packets(num_requests=100, measure_memory=False):
     else:
         start = time.perf_counter()
 
-    # Wait until all requests have been sent.
     receive_task = asyncio.create_task(receive_section())
     await requests_sent.wait()
     seconds_until_sort = time.perf_counter() - start if not measure_memory else None

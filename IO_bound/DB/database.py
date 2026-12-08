@@ -1,6 +1,4 @@
-# Made with ChatGPT.
-"""Local SQLite data and lookup shared by all frameworks."""
-
+#Made by Chatgpt
 from contextlib import closing
 from pathlib import Path
 import random
@@ -17,7 +15,6 @@ QUERY_SQL = (
 
 
 def initialize_database():
-    """Populate the read-only workload before measurements begin."""
     with closing(sqlite3.connect(DATABASE)) as connection:
         connection.execute("DROP TABLE IF EXISTS records")
         connection.execute(
@@ -31,11 +28,9 @@ def initialize_database():
 
 
 def make_row(row_id):
-    """Build one row with reproducible random integer values."""
     rng = random.Random(row_id)
     return (row_id, rng.randint(0, 1_000_000), rng.randint(0, 1_000_000))
 
 
 def query_range(first_id, last_id, connection):
-    """Read a worker's assigned rows with one SQL query."""
     return connection.execute(QUERY_SQL, (first_id, last_id)).fetchall()

@@ -1,7 +1,4 @@
-# Made with ChatGPT.
-"""Sequential reception of delayed request/response records over HTTP.
-"""
-
+#Made by Chatgpt
 import http.client
 import json
 import random
@@ -10,13 +7,11 @@ import time
 import sys
 from pathlib import Path
 
-# Share the project-wide sampler across workloads.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from memory_usage import MemorySampler
 
 
 def receive_packets(num_requests=100, measure_memory=False):
-    """Receive records and return (result, seconds, peak_memory_bytes, seconds_until_sort)."""
     def receive_section():
         packets = []
         client = http.client.HTTPConnection("127.0.0.1", 5000)

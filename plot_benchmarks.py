@@ -1,4 +1,4 @@
-#Made with ChatGPT.
+#Made by Chatgpt
 import argparse
 import csv
 from pathlib import Path
@@ -120,7 +120,6 @@ def plot_network():
 
 
 def plot_groups(title, source_path, output_path, groups, measurements):
-    """Plot time and RSS for named input groups on linear, raw-value axes."""
     with source_path.open(newline="") as source:
         rows = list(csv.DictReader(source))
 

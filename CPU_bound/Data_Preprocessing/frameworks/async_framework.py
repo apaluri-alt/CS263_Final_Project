@@ -1,6 +1,4 @@
-# Made with ChatGPT.
-"""Async numeric preprocessing for the three datasets."""
-
+#Made by Chatgpt
 import csv
 import asyncio
 import math
@@ -8,14 +6,12 @@ from pathlib import Path
 import time
 import sys
 
-# Share the project-wide sampler across workloads.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from memory_usage import MemorySampler
 
 DATASETS = Path(__file__).resolve().parent.parent / "Datasets"
 
 async def preprocess_boston(dataset=DATASETS / "Boston-house-price-data.csv", *, measure_memory=False):
-    """Standardize numeric columns in the Boston housing dataset."""
     if measure_memory:
         memory = MemorySampler(interval=0.001)
         memory.start()
@@ -60,7 +56,6 @@ async def preprocess_boston(dataset=DATASETS / "Boston-house-price-data.csv", *,
     return processed, elapsed_seconds, peak_memory_bytes, standardization_seconds
 
 async def preprocess_quake(dataset=DATASETS / "dataset_2195_quake.csv", *, measure_memory=False):
-    """Standardize numeric columns in the earthquake dataset."""
     if measure_memory:
         memory = MemorySampler(interval=0.001)
         memory.start()
@@ -105,7 +100,6 @@ async def preprocess_quake(dataset=DATASETS / "dataset_2195_quake.csv", *, measu
     return processed, elapsed_seconds, peak_memory_bytes, standardization_seconds
 
 async def preprocess_diamonds(dataset=DATASETS / "diamonds.csv", *, measure_memory=False):
-    """Standardize numeric columns in the diamonds dataset."""
     if measure_memory:
         memory = MemorySampler(interval=0.001)
         memory.start()
@@ -150,7 +144,6 @@ async def preprocess_diamonds(dataset=DATASETS / "diamonds.csv", *, measure_memo
     return processed, elapsed_seconds, peak_memory_bytes, standardization_seconds
 
 async def preprocess_taxi(dataset=DATASETS / "taxi.csv", *, measure_memory=False):
-    """Standardize numeric columns in the taxi trip dataset."""
     if measure_memory:
         memory = MemorySampler(interval=0.001)
         memory.start()

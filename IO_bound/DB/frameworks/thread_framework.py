@@ -1,6 +1,4 @@
-# Made with ChatGPT.
-"""Divide SQLite reads among threads, then sort."""
-
+#Made by Chatgpt
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import random
@@ -17,7 +15,6 @@ from memory_usage import MemorySampler
 
 
 def db_querying(num_rows=100, concurrency=1, measure_memory=False):
-    """Return (rows, seconds, peak_memory_bytes, seconds_until_sort)."""
     def query_records(start_id, end_id):
         with closing(sqlite3.connect(DATABASE, timeout=30)) as connection:
             return query_range(start_id, end_id, connection)

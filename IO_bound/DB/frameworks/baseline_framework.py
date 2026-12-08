@@ -1,6 +1,4 @@
-# Made with ChatGPT.
-"""Sequential SQLite reads and sorting baseline."""
-
+#Made by Chatgpt
 import random
 import sqlite3
 import sys
@@ -16,7 +14,6 @@ from memory_usage import MemorySampler
 
 
 def db_querying(num_rows=100, measure_memory=False):
-    """Return (rows, seconds, peak_memory_bytes, seconds_until_sort)."""
     def query_records():
         with closing(sqlite3.connect(DATABASE, timeout=30)) as connection:
             return query_range(1, num_rows + 1, connection)

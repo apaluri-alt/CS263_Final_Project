@@ -1,6 +1,4 @@
-# Made with ChatGPT.
-"""Run every SQLite benchmark with: python3 run_benchmarks.py."""
-
+#Made by Chatgpt
 import asyncio
 import csv
 import importlib
@@ -18,7 +16,6 @@ RESULTS = Path(__file__).resolve().parent / "results" / "db_query_benchmarks.csv
 
 
 def run_benchmark(filename, row_count, concurrency, measure_memory, connection):
-    """Run one framework function inside a spawned process."""
     sys.path.insert(0, str(FRAMEWORKS))
     module = importlib.import_module(filename.removesuffix(".py"))
     query = module.db_querying
@@ -45,7 +42,6 @@ def run_benchmark(filename, row_count, concurrency, measure_memory, connection):
 
 
 def measure(filename, row_count, concurrency, measure_memory):
-    """Run one measurement in a fresh process and return its result."""
     context = multiprocessing.get_context("spawn")
     receiver, sender = context.Pipe(duplex=False)
     process = context.Process(

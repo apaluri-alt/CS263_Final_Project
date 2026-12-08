@@ -1,6 +1,4 @@
-# Made with ChatGPT.
-"""Queue SQLite reads with aiosqlite, then sort while they execute."""
-
+#Made by Chatgpt
 import asyncio
 import random
 import sys
@@ -17,7 +15,6 @@ from memory_usage import MemorySampler
 
 
 async def db_querying(num_rows=100, measure_memory=False):
-    """Return (rows, seconds, peak_memory_bytes, seconds_until_sort)."""
     queries_queued = asyncio.Event()
 
     async def query_records(connection):

@@ -1,6 +1,4 @@
-# Made with ChatGPT.
-"""Divide SQLite reads among processes, then sort."""
-
+#Made by Chatgpt
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
 import random
@@ -20,7 +18,6 @@ def db_querying(
     num_rows=100, concurrency=1, measure_memory=False,
     _worker=False, start_id=1, end_id=None,
 ):
-    """Return (rows, seconds, peak_memory_bytes, seconds_until_sort)."""
     def query_records(first_id, last_id):
         with closing(sqlite3.connect(DATABASE, timeout=30)) as connection:
             return query_range(first_id, last_id, connection)

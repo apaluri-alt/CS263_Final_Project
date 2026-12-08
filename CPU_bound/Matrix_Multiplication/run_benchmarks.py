@@ -1,6 +1,4 @@
-# Made with ChatGPT.
-"""Run every benchmark with: python3 run_benchmarks.py."""
-
+#Made by Chatgpt
 import asyncio
 import csv
 import importlib
@@ -16,12 +14,10 @@ RESULTS = Path(__file__).resolve().parent / "results" / "matrix_multiplication_b
 
 
 def run_benchmark(filename, size, concurrency, measure_memory, connection):
-    """Run one framework function inside a spawned process."""
     sys.path.insert(0, str(FRAMEWORKS))
     module = importlib.import_module(filename.removesuffix(".py"))
     multiply = module.matrix_multiply
 
-    # Import after the framework sets the BLAS thread limits.
     import numpy as np
 
     rng = np.random.default_rng(RANDOM_SEED)
@@ -48,7 +44,6 @@ def run_benchmark(filename, size, concurrency, measure_memory, connection):
 
 
 def measure(filename, size, concurrency, measure_memory):
-    """Run one measurement in a fresh process and return its result."""
     context = multiprocessing.get_context("spawn")
     receiver, sender = context.Pipe(duplex=False)
     process = context.Process(
@@ -83,7 +78,7 @@ def main():
                 row = {
                     "framework": filename,
                     "concurrency": concurrency or "",
-                    "matrix_size": MATRIX_SIZES[size],  # N for both N x N inputs.
+                    "matrix_size": MATRIX_SIZES[size],
                     "seconds": seconds,
                     "peak_memory_mib": memory,
                 }

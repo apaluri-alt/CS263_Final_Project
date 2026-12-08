@@ -1,5 +1,4 @@
-# Made with ChatGPT.
-
+#Made by Chatgpt
 from threading import Event, Thread
 
 import psutil

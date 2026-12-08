@@ -1,5 +1,4 @@
-# Made with ChatGPT.
-
+#Made by Chatgpt
 import logging
 import random
 import time
@@ -9,7 +8,6 @@ from werkzeug.serving import make_server
 
 
 def serve(delay, connection, finished):
-    """Signal readiness, then serve GET /packet until stopped."""
     app = Flask(__name__)
 
     @app.get("/packet")
@@ -17,7 +15,6 @@ def serve(delay, connection, finished):
         time.sleep(delay)
         return jsonify({"type": random.choice(["tcp", "udp"])})
 
-    # Server threads let independent response delays overlap for every client model.
     logging.getLogger("werkzeug").setLevel(logging.ERROR)
     with make_server("127.0.0.1", 5000, app, threaded=True) as server:
         server.timeout = 0.05
